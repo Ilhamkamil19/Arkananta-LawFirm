@@ -1,0 +1,35 @@
+---
+const navLinks = [
+  { href: "/", label: "Beranda" },
+  { href: "/about", label: "Tentang Kami" },
+  { href: "/practice-areas", label: "Bidang Praktik" },
+  { href: "/team", label: "Tim Advokat" },
+  { href: "/contact", label: "Kontak" }
+];
+
+const { currentPath = "" } = Astro.props;
+
+// Helper to determine if the link is active
+const isActive = (href: string) => {
+  if (href === "/" && currentPath === "") return true;
+  if (href !== "/" && currentPath.startsWith(href)) return true;
+  return false;
+};
+---
+
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-8">
+  {navLinks.map((link) => (
+    <a
+      href={link.href}
+      class:list={[
+        "text-sm font-medium transition-colors hover:text-brand-light relative py-2 tracking-wide",
+        isActive(link.href) 
+          ? "text-brand-light after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-brand-violet" 
+          : "text-brand-slate hover-underline-animation"
+      ]}
+    >
+      {link.label}
+    </a>
+  ))}
+</nav>

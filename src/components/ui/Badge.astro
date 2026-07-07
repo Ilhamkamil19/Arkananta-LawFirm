@@ -1,0 +1,20 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'accent';
+  className?: string;
+}
+
+const { variant = 'primary', className = '' } = Astro.props;
+
+const baseStyles = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase border';
+
+const variants = {
+  primary: 'bg-brand-violet/10 text-brand-violet border-brand-violet/20',
+  secondary: 'bg-brand-darkblue text-brand-slate border-brand-border',
+  accent: 'bg-brand-accent-glow/10 text-brand-accent-glow border-brand-accent-glow/20 shadow-blue-glow/10'
+};
+---
+
+<span class:list={[baseStyles, variants[variant], className]}>
+  <slot />
+</span>

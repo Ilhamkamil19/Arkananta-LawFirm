@@ -1,0 +1,74 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Badge from '../components/ui/Badge.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import AnimatedBackground from '../components/ui/AnimatedBackground.astro';
+import AttorneyCard from '../components/cards/AttorneyCard.astro';
+import { team } from '../data/team';
+
+// Separate team by roles
+const partners = team.filter(member => member.role === 'partner');
+const associates = team.filter(member => member.role === 'associate');
+---
+
+<MainLayout 
+  title="Tim Advokat & Partners" 
+  description="Temui tim pengacara senior dan konsultan hukum berlisensi di Arkananta & Partners yang berpengalaman mendampingi sengketa hukum di pengadilan maupun arbitrase."
+>
+  <!-- Page Header -->
+  <section class="relative pt-32 pb-16 overflow-hidden bg-brand-indigo border-b border-brand-border/20">
+    <AnimatedBackground />
+    <Container className="relative z-10 text-center">
+      <Badge variant="accent" class="mb-3">Keahlian Hukum Teruji</Badge>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-brand-light tracking-tight mb-4">
+        Tim Advokat Kami
+      </h1>
+      <p class="text-sm md:text-base text-brand-slate max-w-xl mx-auto leading-relaxed">
+        Gabungan keahlian regulasi lokal dan standar hukum global dari para ahli hukum berlisensi PERADI dan BANI Arbitrase.
+      </p>
+    </Container>
+  </section>
+
+  <!-- Partners Section -->
+  <section class="py-20 md:py-24 relative z-10">
+    <Container>
+      <SectionTitle 
+        title="Dewan Partner Pendiri" 
+        subtitle="Partners" 
+        align="left"
+        className="mb-8"
+      />
+      <p class="text-sm text-brand-slate max-w-2xl mb-12 leading-relaxed">
+        Para partner senior kami mengawasi secara langsung setiap berkas hukum dan strategi penyelesaian sengketa komersial, memastikan akurasi dan kepatuhan maksimal bagi kepentingan klien.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {partners.map((partner) => (
+          <AttorneyCard {...partner} showFullBio={true} />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Associates Section -->
+  <section class="py-20 md:py-24 bg-brand-darkblue/20 relative z-10 border-t border-brand-border/30">
+    <Container>
+      <SectionTitle 
+        title="Tim Rekanan Senior & Asosiasi" 
+        subtitle="Associates" 
+        align="left"
+        className="mb-8"
+      />
+      <p class="text-sm text-brand-slate max-w-2xl mb-12 leading-relaxed">
+        Didukung oleh analis hukum muda berbakat lulusan universitas hukum terkemuka yang menangani riset regulasi, uji tuntas hukum, serta penyusunan berkas perkara secara presisi.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {associates.map((associate) => (
+          <AttorneyCard {...associate} showFullBio={true} />
+        ))}
+      </div>
+    </Container>
+  </section>
+</MainLayout>

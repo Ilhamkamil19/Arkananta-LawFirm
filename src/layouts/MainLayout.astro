@@ -1,0 +1,107 @@
+---
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalURL?: string;
+}
+
+const { 
+  title, 
+  description, 
+  ogImage = '/images/og-default.jpg', 
+  canonicalURL = Astro.url.href 
+} = Astro.props;
+
+// Schema.org Structured Data for LocalBusiness/LegalService in Indonesia
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "name": "Arkananta & Partners",
+  "image": Astro.url.origin + ogImage,
+  "@id": Astro.url.origin + "/#legal-service",
+  "url": Astro.url.origin,
+  "telephone": "+62-21-555-8899",
+  "priceRange": "$$$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Menara Arkananta Lantai 24, Jl. Jend. Sudirman Kav. 21",
+    "addressLocality": "Jakarta Selatan",
+    "addressRegion": "DKI Jakarta",
+    "postalCode": "12920",
+    "addressCountry": "ID"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "-6.2146",
+    "longitude": "106.8164"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:30",
+    "closes": "18:00"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/arkananta-law-firm"
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Meta Tags -->
+    <title>{title} | Arkananta & Partners</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={`${title} | Arkananta & Partners`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : Astro.url.origin + ogImage} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={`${title} | Arkananta & Partners`} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImage.startsWith('http') ? ogImage : Astro.url.origin + ogImage} />
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="min-h-screen bg-brand-indigo flex flex-col relative">
+    <!-- Header/Navigation -->
+    <Header />
+
+    <!-- Main Content -->
+    <main class="flex-grow z-10">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+  </body>
+</html>

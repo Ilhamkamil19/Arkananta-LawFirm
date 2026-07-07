@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  className?: string;
+}
+
+const { title, subtitle, align = 'center', className = '' } = Astro.props;
+---
+
+<div class:list={[
+  'flex flex-col mb-12 md:mb-16',
+  align === 'center' ? 'items-center text-center' : 'items-start text-left',
+  className
+]}>
+  {subtitle && (
+    <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-brand-violet mb-2 animate-fade-in">
+      {subtitle}
+    </span>
+  )}
+  <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-brand-light relative pb-4">
+    {title}
+    <span class:list={[
+      "absolute bottom-0 h-1 rounded-full bg-gradient-to-r from-brand-violet to-brand-accent-glow",
+      align === 'center' ? "left-1/2 -translate-x-1/2 w-24" : "left-0 w-16"
+    ]}></span>
+  </h2>
+</div>

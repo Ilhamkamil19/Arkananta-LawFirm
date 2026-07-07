@@ -1,0 +1,75 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Badge from '../components/ui/Badge.astro';
+import AnimatedBackground from '../components/ui/AnimatedBackground.astro';
+---
+
+<MainLayout 
+  title="Kebijakan Privasi" 
+  description="Halaman Kebijakan Privasi situs web Arkananta & Partners. Pahami perlindungan kerahasiaan data pribadi klien secara detail."
+>
+  <!-- Page Header -->
+  <section class="relative pt-32 pb-12 overflow-hidden bg-brand-indigo border-b border-brand-border/20">
+    <AnimatedBackground />
+    <Container className="relative z-10 text-center">
+      <Badge variant="secondary" class="mb-3">Informasi Legalitas</Badge>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-brand-light tracking-tight mb-2">
+        Kebijakan Privasi
+      </h1>
+      <p class="text-xs md:text-sm text-brand-slate">
+        Terakhir diperbarui: 7 Juli 2026
+      </p>
+    </Container>
+  </section>
+
+  <!-- Content Section -->
+  <section class="py-16 md:py-24 relative z-10">
+    <Container>
+      <div class="max-w-3xl mx-auto bg-brand-card border border-brand-border/40 rounded-3xl p-8 md:p-12 shadow-premium-card backdrop-blur-md">
+        
+        <div class="prose prose-invert max-w-none text-sm md:text-base text-brand-slate leading-relaxed flex flex-col gap-6">
+          <p>
+            Arkananta & Partners berkomitmen untuk melindungi privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pribadi yang Anda berikan ketika mengunjungi situs web kami atau mengajukan permintaan konsultasi hukum.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">1. Informasi yang Kami Kumpulkan</h2>
+          <p>
+            Kami hanya mengumpulkan informasi pribadi yang Anda berikan secara sukarela melalui formulir kontak kami atau email langsung. Informasi ini meliputi:
+          </p>
+          <ul class="list-disc pl-6 flex flex-col gap-2">
+            <li>Nama lengkap Anda dan nama perusahaan Anda (jika ada).</li>
+            <li>Alamat email dan nomor telepon/WhatsApp Anda.</li>
+            <li>Deskripsi singkat mengenai masalah hukum yang Anda hadapi untuk keperluan penjadwalan.</li>
+          </ul>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">2. Penggunaan Informasi</h2>
+          <p>
+            Informasi yang Anda kirimkan akan kami gunakan secara ketat hanya untuk:
+          </p>
+          <ul class="list-disc pl-6 flex flex-col gap-2">
+            <li>Mengevaluasi awal perkara hukum Anda guna mencocokkan bidang keahlian advokat kami.</li>
+            <li>Menghubungi Anda kembali guna menjadwalkan konsultasi formal.</li>
+            <li>Memenuhi kewajiban kepatuhan hukum dan regulasi etika profesi advokat di Indonesia.</li>
+          </ul>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">3. Kerahasiaan Hubungan Advokat-Klien</h2>
+          <p>
+            Sebagai firma hukum yang tunduk pada Kode Etik Advokat Indonesia, seluruh komunikasi awal dan data perkara yang Anda bagikan dijamin kerahasiaannya berdasarkan asas <span class="text-brand-light font-semibold">Attorney-Client Privilege</span>. Kami tidak akan membagikan, menjual, atau menyebarkan informasi Anda kepada pihak ketiga mana pun tanpa persetujuan tertulis dari Anda.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">4. Keamanan Data</h2>
+          <p>
+            Kami menerapkan tindakan pengamanan teknis dan organisasi yang memadai untuk melindungi data pribadi Anda dari akses yang tidak sah, perubahan, pengungkapan, atau pemusnahan yang tidak sah. Transmisi formulir di situs ini dilindungi dengan enkripsi SSL.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">5. Hubungi Kami</h2>
+          <p>
+            Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi kami melalui email di <a href="mailto:info@arkanantalaw.com" class="text-brand-violet hover:underline">info@arkanantalaw.com</a> atau telepon di +62 (21) 555-8899.
+          </p>
+        </div>
+
+      </div>
+    </Container>
+  </section>
+</MainLayout>

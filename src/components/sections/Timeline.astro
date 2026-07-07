@@ -1,0 +1,57 @@
+---
+import Card from '../ui/Card.astro';
+import { timelineEvents } from '../../data/timeline';
+---
+
+<div class="relative w-full py-8 overflow-hidden">
+  <!-- Vertical center line -->
+  <div class="absolute left-4 lg:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-brand-violet/20 via-brand-violet to-brand-accent-glow/20 transform -translate-x-1/2 z-0"></div>
+
+  <div class="flex flex-col gap-12 lg:gap-8">
+    {timelineEvents.map((event, index) => {
+      const isEven = index % 2 === 0;
+      return (
+        <div class:list={[
+          "relative flex flex-col lg:flex-row w-full items-start lg:items-center z-10",
+          isEven ? "lg:flex-row-reverse" : ""
+        ]}>
+          <!-- Spacer or Left Side Content -->
+          <div class="hidden lg:block w-1/2 px-12 text-right">
+            <!-- Space for layout alignment -->
+          </div>
+
+          <!-- Timeline node dot -->
+          <div class="absolute left-4 lg:left-1/2 w-6 h-6 rounded-full bg-brand-indigo border-[3px] border-brand-violet transform -translate-x-1/2 flex items-center justify-center shadow-premium-glow z-20">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-accent-glow animate-ping"></span>
+          </div>
+
+          <!-- Card Content (Left/Right depending on index) -->
+          <div class:list={[
+            "w-full lg:w-1/2 pl-12 lg:pl-0",
+            isEven ? "lg:pr-12 lg:text-right" : "lg:pl-12 lg:text-left"
+          ]}>
+            <Card className="hover:-translate-y-1">
+              <!-- Year Badge -->
+              <span class:list={[
+                "inline-flex px-3 py-1 rounded-full text-xs font-bold bg-brand-violet/10 text-brand-violet border border-brand-violet/20 mb-3",
+                isEven ? "lg:ml-auto" : ""
+              ]}>
+                {event.year}
+              </span>
+              
+              <!-- Event Title -->
+              <h3 class="text-lg md:text-xl font-bold text-brand-light mb-2">
+                {event.title}
+              </h3>
+              
+              <!-- Event Description -->
+              <p class="text-sm text-brand-slate leading-relaxed">
+                {event.description}
+              </p>
+            </Card>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>

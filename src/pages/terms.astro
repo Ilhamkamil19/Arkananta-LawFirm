@@ -1,0 +1,65 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Badge from '../components/ui/Badge.astro';
+import AnimatedBackground from '../components/ui/AnimatedBackground.astro';
+---
+
+<MainLayout 
+  title="Syarat & Ketentuan Penggunaan" 
+  description="Halaman Syarat & Ketentuan Penggunaan situs web Arkananta & Partners. Pelajari aturan dan disclaimer penggunaan informasi hukum."
+>
+  <!-- Page Header -->
+  <section class="relative pt-32 pb-12 overflow-hidden bg-brand-indigo border-b border-brand-border/20">
+    <AnimatedBackground />
+    <Container className="relative z-10 text-center">
+      <Badge variant="secondary" class="mb-3">Informasi Legalitas</Badge>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-brand-light tracking-tight mb-2">
+        Syarat & Ketentuan
+      </h1>
+      <p class="text-xs md:text-sm text-brand-slate">
+        Terakhir diperbarui: 7 Juli 2026
+      </p>
+    </Container>
+  </section>
+
+  <!-- Content Section -->
+  <section class="py-16 md:py-24 relative z-10">
+    <Container>
+      <div class="max-w-3xl mx-auto bg-brand-card border border-brand-border/40 rounded-3xl p-8 md:p-12 shadow-premium-card backdrop-blur-md">
+        
+        <div class="prose prose-invert max-w-none text-sm md:text-base text-brand-slate leading-relaxed flex flex-col gap-6">
+          <p>
+            Selamat datang di situs web Arkananta & Partners (Advokat & Konsultan Hukum). Dengan mengakses dan menggunakan situs web ini, Anda setuju untuk mematuhi dan terikat oleh Syarat & Ketentuan Penggunaan berikut. Jika Anda tidak menyetujui bagian mana pun dari ketentuan ini, silakan hentikan penggunaan situs web ini.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">1. Bukan Nasihat Hukum Resmi</h2>
+          <p>
+            Informasi, konten, artikel, dan materi yang disajikan dalam situs web ini disediakan hanya untuk tujuan pemberian informasi umum dan publikasi firma. Informasi di sini tidak boleh ditafsirkan sebagai nasihat hukum formal, opini hukum, atau rekomendasi tindakan untuk kasus tertentu.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">2. Tidak Ada Hubungan Advokat-Klien</h2>
+          <p>
+            Penggunaan situs web ini, pengiriman email ke firma kami, atau pengiriman informasi perkara melalui formulir kontak <span class="text-brand-light font-semibold">tidak menimbulkan hubungan hukum formal antara Advokat dan Klien</span>. Hubungan tersebut hanya terjalin secara resmi setelah ditandatanganinya Surat Kuasa (Power of Attorney) dan Perjanjian Jasa Hukum (Engagement Letter) secara fisik/tertulis oleh kedua belah pihak.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">3. Batasan Tanggung Jawab</h2>
+          <p>
+            Meskipun kami berupaya memastikan seluruh informasi hukum di situs web ini akurat dan mutakhir, regulasi di Indonesia dapat berubah sewaktu-waktu. Kami tidak bertanggung jawab atas segala konsekuensi hukum, kerugian, atau dampak bisnis yang timbul akibat tindakan yang diambil oleh pembaca hanya dengan mengandalkan materi dari situs web ini tanpa berkonsultasi secara formal dengan advokat kami.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">4. Hak Kekayaan Intelektual</h2>
+          <p>
+            Seluruh konten situs web ini, termasuk namun tidak terbatas pada teks, grafik, logo, emblem, tata letak, dan animasi, adalah milik Arkananta & Partners dan dilindungi oleh Undang-Undang Hak Cipta Republik Indonesia. Dilarang keras menyalin, mereproduksi, atau menyebarkan konten di situs ini untuk tujuan komersial tanpa izin tertulis dari kami.
+          </p>
+
+          <h2 class="text-xl font-bold text-brand-light mt-4 border-b border-brand-border/40 pb-2">5. Hukum yang Mengatur</h2>
+          <p>
+            Syarat & Ketentuan Penggunaan ini diatur dan ditafsirkan sesuai dengan hukum Negara Republik Indonesia. Setiap perselisihan yang timbul dari penggunaan situs web ini tunduk pada yurisdiksi eksklusif Pengadilan Negeri Jakarta Selatan.
+          </p>
+        </div>
+
+      </div>
+    </Container>
+  </section>
+</MainLayout>

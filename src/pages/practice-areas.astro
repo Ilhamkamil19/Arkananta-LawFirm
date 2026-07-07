@@ -1,0 +1,66 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Badge from '../components/ui/Badge.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import AnimatedBackground from '../components/ui/AnimatedBackground.astro';
+import PracticeCard from '../components/cards/PracticeCard.astro';
+import { practices } from '../data/practices';
+---
+
+<MainLayout 
+  title="Bidang Praktik Hukum" 
+  description="Temukan spesialisasi bidang praktik hukum Arkananta & Partners, mulai dari hukum korporasi, perdata, pidana, HAKI, ketenagakerjaan, hingga litigasi komersial."
+>
+  <!-- Page Header -->
+  <section class="relative pt-32 pb-16 overflow-hidden bg-brand-indigo border-b border-brand-border/20">
+    <AnimatedBackground />
+    <Container className="relative z-10 text-center">
+      <Badge variant="accent" class="mb-3">Spesialisasi Hukum</Badge>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-brand-light tracking-tight mb-4">
+        Bidang Praktik Kami
+      </h1>
+      <p class="text-sm md:text-base text-brand-slate max-w-xl mx-auto leading-relaxed">
+        Layanan hukum presisi tinggi yang disesuaikan dengan kebutuhan kepatuhan regulasi bisnis dan penyelesaian sengketa Anda di Indonesia.
+      </p>
+    </Container>
+  </section>
+
+  <!-- Practice Grid Section -->
+  <section class="py-20 md:py-32 relative">
+    <Container>
+      <SectionTitle 
+        title="Layanan Hukum Terintegrasi" 
+        subtitle="Keahlian Spesifik Kami" 
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {practices.map((practice) => (
+          <div id={practice.id} class="scroll-mt-24">
+            <PracticeCard {...practice} />
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Consultation Banner -->
+  <section class="py-16 md:py-24 bg-brand-darkblue/40 border-t border-brand-border/30 relative overflow-hidden">
+    <!-- Glow -->
+    <div class="absolute -bottom-48 -left-48 w-96 h-96 rounded-full bg-brand-violet/10 blur-[100px] pointer-events-none"></div>
+
+    <Container className="relative z-10">
+      <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
+        <h2 class="text-2xl md:text-4xl font-bold text-brand-light">Apakah Anda membutuhkan evaluasi berkas hukum awal?</h2>
+        <p class="text-sm md:text-base text-brand-slate leading-relaxed">
+          Konsultan hukum kami siap membantu Anda melakukan peninjauan terhadap kontrak, perjanjian, atau dokumen sengketa secara rahasia dan profesional.
+        </p>
+        <div class="flex gap-4 mt-2">
+          <a href="/contact" class="inline-flex items-center justify-center font-medium rounded-full transition-all duration-300 px-6 py-3 text-base bg-brand-violet text-brand-light hover:bg-brand-violet-hover hover:shadow-premium-glow hover:-translate-y-0.5">
+            Mulai Evaluasi Berkas
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+</MainLayout>

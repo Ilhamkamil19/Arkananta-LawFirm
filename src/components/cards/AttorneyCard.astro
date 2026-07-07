@@ -1,0 +1,120 @@
+---
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  position: string;
+  bio: string;
+  experience: string;
+  specialization: string[];
+  education: string[];
+  linkedin: string;
+  email: string;
+  image?: string;
+  showFullBio?: boolean;
+}
+
+const { 
+  name, 
+  position, 
+  bio, 
+  experience, 
+  specialization, 
+  education, 
+  linkedin, 
+  email,
+  showFullBio = false 
+} = Astro.props;
+
+// Initials for the placeholder avatar
+const initials = name
+  .split(' ')
+  .slice(0, 2)
+  .map(n => n[0])
+  .join('');
+---
+
+<Card className="flex flex-col h-full group overflow-hidden">
+  <!-- Profile Photo or Premium Placeholder -->
+  <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden mb-6 bg-gradient-to-br from-brand-darkblue to-brand-indigo border border-brand-border/40">
+    <!-- Premium Gradient Initials Placeholder (acts as a high-end illustration) -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-brand-violet/20 via-brand-darkblue to-brand-accent-glow/10 group-hover:scale-105 transition-transform duration-700 select-none">
+      <span class="text-5xl font-extrabold tracking-widest text-brand-light/35 bg-clip-text bg-gradient-to-r from-brand-light to-brand-slate">
+        {initials}
+      </span>
+      <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-brand-indigo/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-brand-border/20">
+        <span class="text-[10px] font-bold text-brand-accent-glow uppercase tracking-wider">{experience}</span>
+        <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Name & Position -->
+  <div class="mb-4">
+    <h3 class="text-xl font-bold text-brand-light group-hover:text-brand-violet transition-colors duration-300">
+      {name}
+    </h3>
+    <p class="text-xs font-semibold uppercase tracking-wider text-brand-violet mt-1">
+      {position}
+    </p>
+  </div>
+
+  <!-- Biography -->
+  <p class:list={[
+    "text-sm text-brand-slate leading-relaxed mb-6 flex-grow",
+    !showFullBio && "line-clamp-3"
+  ]}>
+    {bio}
+  </p>
+
+  <!-- Specializations -->
+  <div class="flex flex-wrap gap-2 mb-6">
+    {specialization.map((spec) => (
+      <Badge variant="secondary">{spec}</Badge>
+    ))}
+  </div>
+
+  <!-- Education (only if showing full details) -->
+  {showFullBio && education && (
+    <div class="border-t border-brand-border/40 pt-4 mb-6">
+      <h4 class="text-xs font-bold uppercase tracking-wider text-brand-light mb-2">Riwayat Pendidikan</h4>
+      <ul class="text-xs text-brand-slate flex flex-col gap-2">
+        {education.map((edu) => (
+          <li class="flex items-start gap-2">
+            <span class="text-brand-violet mt-0.5">•</span>
+            <span>{edu}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <!-- Contact & Social Icons -->
+  <div class="flex items-center gap-3 border-t border-brand-border/40 pt-6 mt-auto">
+    <!-- LinkedIn -->
+    <a 
+      href={linkedin} 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-darkblue border border-brand-border text-brand-slate hover:text-brand-light hover:border-brand-violet transition-colors"
+      aria-label={`LinkedIn profil ${name}`}
+    >
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+      </svg>
+    </a>
+    
+    <!-- Email -->
+    <a 
+      href={`mailto:${email}`} 
+      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-darkblue border border-brand-border text-brand-slate hover:text-brand-light hover:border-brand-violet transition-colors"
+      aria-label={`Email ke ${name}`}
+    >
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.036l-9.518 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.818h-18.9l5.634-6.813zm5.182-.467l4.642-3.759v9.488l-4.642-5.729z"/>
+      </svg>
+    </a>
+  </div>
+</Card>

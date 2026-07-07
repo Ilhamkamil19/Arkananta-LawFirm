@@ -1,0 +1,130 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Badge from '../components/ui/Badge.astro';
+import Card from '../components/ui/Card.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import AnimatedBackground from '../components/ui/AnimatedBackground.astro';
+import Timeline from '../components/sections/Timeline.astro';
+---
+
+<MainLayout 
+  title="Tentang Kami" 
+  description="Ketahui lebih mendalam mengenai sejarah, filosofi hukum, visi, misi, dan pilar integritas Arkananta & Partners dalam memberikan layanan hukum premium di Indonesia."
+>
+  <!-- Page Header -->
+  <section class="relative pt-32 pb-16 overflow-hidden bg-brand-indigo border-b border-brand-border/20">
+    <AnimatedBackground />
+    <Container className="relative z-10 text-center">
+      <Badge variant="accent" class="mb-3">Profil Firma</Badge>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-brand-light tracking-tight mb-4">
+        Tentang Arkananta & Partners
+      </h1>
+      <p class="text-sm md:text-base text-brand-slate max-w-xl mx-auto leading-relaxed">
+        Menjaga reputasi hukum, mengawal kepatuhan bisnis, dan memperjuangkan keadilan dengan keahlian strategis sejak 2012.
+      </p>
+    </Container>
+  </section>
+
+  <!-- History & Philosophy Section -->
+  <section class="py-20 md:py-32 relative">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left: Text content (7 Columns) -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-brand-violet">Sejarah & Filosofi</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-light">Dedikasi Hukum untuk Kemajuan Bisnis</h2>
+          
+          <p class="text-sm md:text-base text-brand-slate leading-relaxed">
+            Arkananta & Partners didirikan dengan keyakinan bahwa layanan hukum berkualitas premium harus menggabungkan kedalaman analisis akademis dengan kepraktisan solusi komersial. Sejak awal pendirian kami di Jakarta, kami telah berkomitmen membantu klien korporasi domestik dan asing menavigasi lanskap regulasi Indonesia yang dinamis.
+          </p>
+          
+          <p class="text-sm md:text-base text-brand-slate leading-relaxed">
+            Filosofi kerja kami bertumpu pada konsep <span class="text-brand-light font-semibold">Attorney-Client Privilege</span> (kerahasiaan hubungan advokat-klien) secara mutlak. Kami percaya bahwa pencegahan risiko hukum melalui kepatuhan audit sejak awal jauh lebih bernilai dibanding memenangkan perkara di pengadilan setelah sengketa pecah.
+          </p>
+
+          <blockquote class="border-l-4 border-brand-violet pl-4 italic text-sm md:text-base text-brand-slate bg-brand-darkblue/40 p-4 rounded-r-xl border-t border-b border-r border-brand-border/20">
+            "Kami mengukur kesuksesan kami bukan hanya dari jumlah perkara yang kami menangkan di pengadilan, tetapi dari seberapa efektif kami menjaga kelangsungan bisnis dan ketenangan klien kami."
+          </blockquote>
+        </div>
+
+        <!-- Right: Decorative Card (5 Columns) -->
+        <div class="lg:col-span-5 relative flex justify-center items-center">
+          <!-- Glow -->
+          <div class="absolute w-72 h-72 bg-brand-violet/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+          
+          <Card className="w-full relative shadow-premium-card" hoverEffect={false}>
+            <h3 class="text-xl font-bold text-brand-light mb-6 border-b border-brand-border/40 pb-4">Pilar Utama Kami</h3>
+            
+            <div class="flex flex-col gap-6">
+              <div>
+                <p class="text-xs font-bold text-brand-violet uppercase tracking-wider mb-1">Privasi Absolut</p>
+                <p class="text-xs md:text-sm text-brand-slate leading-relaxed">Seluruh dokumen dan rahasia klien dienkripsi dan dilindungi penuh di bawah sumpah profesi advokat.</p>
+              </div>
+              
+              <div>
+                <p class="text-xs font-bold text-brand-violet uppercase tracking-wider mb-1">Fokus Hasil Kerja</p>
+                <p class="text-xs md:text-sm text-brand-slate leading-relaxed">Kami berorientasi pada penyelesaian masalah nyata klien, bukan sekadar perdebatan teori hukum.</p>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold text-brand-violet uppercase tracking-wider mb-1">Standar Global</p>
+                <p class="text-xs md:text-sm text-brand-slate leading-relaxed">Pelayanan hukum dalam Bahasa Indonesia dan Inggris dengan kepatuhan kode etik tingkat internasional.</p>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- Vision & Mission Section -->
+  <section class="py-20 md:py-32 bg-brand-darkblue/20">
+    <Container>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        
+        <!-- Visi -->
+        <Card className="flex flex-col gap-4 border-t-4 border-t-brand-violet" hoverEffect={false}>
+          <Badge variant="accent" class="w-fit">Visi Firma</Badge>
+          <h3 class="text-2xl font-bold text-brand-light">Menjadi Acuan Utama Solusi Hukum Presisi Tinggi di Asia Tenggara</h3>
+          <p class="text-sm md:text-base text-brand-slate leading-relaxed mt-2">
+            Kami berkomitmen menjadi firma hukum rujukan utama bagi investor asing, korporasi domestik, dan individu terpandang yang membutuhkan pelayanan hukum strategis berskala global, didorong oleh integritas profesional dan pemanfaatan teknologi yang efisien.
+          </p>
+        </Card>
+
+        <!-- Misi -->
+        <Card className="flex flex-col gap-4 border-t-4 border-t-brand-accent-glow" hoverEffect={false}>
+          <Badge variant="accent" class="w-fit">Misi Firma</Badge>
+          <ul class="flex flex-col gap-4 text-sm md:text-base text-brand-slate mt-2">
+            <li class="flex items-start gap-3">
+              <span class="text-brand-accent-glow font-bold mt-0.5">✓</span>
+              <span>Menyediakan advokasi hukum korporasi dan komersial yang presisi, efisien, dan berorientasi pada pertumbuhan bisnis klien.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-brand-accent-glow font-bold mt-0.5">✓</span>
+              <span>Mengembangkan bakat advokat muda Indonesia agar memiliki daya saing internasional di kancah hukum komersial global.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-brand-accent-glow font-bold mt-0.5">✓</span>
+              <span>Melestarikan supremasi hukum di Indonesia dengan berpartisipasi aktif dalam kegiatan sosial hukum (pro-bono) dan penyuluhan regulasi bisnis.</span>
+            </li>
+          </ul>
+        </Card>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- History Timeline Section -->
+  <section class="py-20 md:py-32 relative">
+    <Container>
+      <SectionTitle 
+        title="Jalur Sejarah Pertumbuhan Kami" 
+        subtitle="Linimasa Firma" 
+      />
+      <Timeline />
+    </Container>
+  </section>
+</MainLayout>

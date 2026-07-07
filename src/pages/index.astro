@@ -1,0 +1,456 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Card from '../components/ui/Card.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import AnimatedBackground from '../components/ui/AnimatedBackground.astro';
+
+import PracticeCard from '../components/cards/PracticeCard.astro';
+import AttorneyCard from '../components/cards/AttorneyCard.astro';
+import StatisticCard from '../components/cards/StatisticCard.astro';
+import Timeline from '../components/sections/Timeline.astro';
+import FAQ from '../components/sections/FAQ.astro';
+
+import { practices } from '../data/practices';
+import { team } from '../data/team';
+
+// Get only first 3 practices and partners for homepage preview
+const previewPractices = practices.slice(0, 3);
+const previewTeam = team.slice(0, 3);
+---
+
+<MainLayout 
+  title="Pilar Keadilan & Pelindung Bisnis Anda" 
+  description="Arkananta & Partners adalah firma hukum premium di Indonesia yang menyediakan layanan hukum korporasi, perdata, pidana, dan HAKI berstandar internasional dengan integritas tanpa kompromi."
+>
+  <!-- Hero Section -->
+  <section class="relative min-h-[90vh] flex items-center pt-24 pb-16 md:py-32 overflow-hidden bg-brand-indigo">
+    <AnimatedBackground />
+
+    <Container className="relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Hero Text Content (Left 7 Columns) -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-6 text-left">
+          
+          <!-- Client Satisfaction Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-darkblue border border-brand-border/60 backdrop-blur-md animate-fade-in">
+            <span class="w-2 h-2 rounded-full bg-brand-accent-glow animate-pulse"></span>
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-brand-light/90">
+              Dipercaya Oleh 500+ Klien Korporasi
+            </span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-light leading-[1.1] animate-fade-up">
+            Pilar Keadilan, <br />
+            <span class="bg-clip-text bg-gradient-to-r from-brand-violet to-brand-accent-glow">
+              Pelindung Kepentingan
+            </span> <br />
+            Bisnis Anda.
+          </h1>
+
+          <!-- Professional Description -->
+          <p class="text-base sm:text-lg text-brand-slate leading-relaxed max-w-xl animate-fade-up animation-delay-100">
+            Arkananta & Partners menyediakan solusi hukum presisi tinggi, terukur, dan terintegrasi untuk mendampingi langkah bisnis Anda di Indonesia dengan standar profesionalisme internasional.
+          </p>
+
+          <!-- Call to Actions -->
+          <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto animate-fade-up animation-delay-200 mt-4">
+            <Button href="/contact" variant="primary" size="lg" class="w-full sm:w-auto text-center">
+              Konsultasi Sekarang
+            </Button>
+            <Button href="/practice-areas" variant="secondary" size="lg" class="w-full sm:w-auto text-center">
+              Bidang Praktik
+            </Button>
+          </div>
+
+          <!-- Hero Statistics -->
+          <div class="grid grid-cols-3 gap-6 sm:gap-12 mt-8 w-full border-t border-brand-border/40 pt-8 animate-fade-up animation-delay-300">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-brand-light">98%</p>
+              <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-brand-slate mt-1">Kasus Selesai</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-brand-light">15+</p>
+              <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-brand-slate mt-1">Tahun Pengalaman</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-brand-light">20+</p>
+              <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-brand-slate mt-1">Tim Advokat</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hero Illustration (Right 5 Columns) -->
+        <div class="lg:col-span-5 flex justify-center items-center relative animate-fade-in animation-delay-200">
+          
+          <!-- Decorative Glow behind Illustration -->
+          <div class="absolute w-72 h-72 rounded-full bg-brand-violet/25 blur-3xl -z-10 animate-pulse"></div>
+
+          <!-- Premium Abstract Legal Illustration -->
+          <div class="relative w-80 h-80 sm:w-96 sm:h-96 rounded-3xl bg-brand-card border border-brand-border/40 shadow-premium-card backdrop-blur-md flex items-center justify-center overflow-hidden animate-float">
+            <!-- Intersecting geometric shapes -->
+            <div class="absolute top-[10%] left-[10%] w-[80%] h-[80%] rounded-full border border-brand-border/20 z-0"></div>
+            <div class="absolute top-[20%] left-[20%] w-[60%] h-[60%] rounded-full border border-brand-violet/10 z-0 animate-spin" style="animation-duration: 30s;"></div>
+
+            <!-- Stylized Gold Scale (Scales of Justice) representation -->
+            <div class="relative z-10 flex flex-col items-center justify-center text-brand-light gap-4">
+              <!-- Crown/Peak -->
+              <div class="w-1.5 h-1.5 rounded-full bg-brand-accent-glow shadow-blue-glow"></div>
+              <!-- Crossbar -->
+              <div class="w-40 h-1 bg-gradient-to-r from-transparent via-brand-light to-transparent rounded-full"></div>
+              
+              <div class="flex gap-16 justify-between w-full px-8 relative">
+                <!-- Left Pan -->
+                <div class="flex flex-col items-center gap-2 transform translate-y-2 animate-bounce" style="animation-duration: 4s;">
+                  <div class="w-10 h-0.5 bg-brand-violet"></div>
+                  <div class="w-8 h-8 rounded-full border border-brand-border/50 bg-brand-darkblue flex items-center justify-center text-brand-accent-glow text-xs font-extrabold">⚖️</div>
+                </div>
+                <!-- Right Pan -->
+                <div class="flex flex-col items-center gap-2 transform translate-y-2 animate-bounce" style="animation-duration: 4.5s;">
+                  <div class="w-10 h-0.5 bg-brand-violet"></div>
+                  <div class="w-8 h-8 rounded-full border border-brand-border/50 bg-brand-darkblue flex items-center justify-center text-brand-accent-glow text-xs font-extrabold">💼</div>
+                </div>
+              </div>
+              
+              <!-- Stand -->
+              <div class="w-1 h-24 bg-brand-violet/50 rounded-full mt-[-8px]"></div>
+              <!-- Base -->
+              <div class="w-20 h-2 bg-brand-violet rounded-full"></div>
+            </div>
+
+            <!-- Floating glass stats card on illustration -->
+            <div class="absolute bottom-6 right-6 p-4 rounded-2xl bg-brand-indigo/80 border border-brand-border/60 backdrop-blur-md shadow-premium-card animate-float-delayed">
+              <p class="text-[10px] font-bold text-brand-violet uppercase tracking-wider">Akurasi Regulasi</p>
+              <p class="text-lg font-extrabold text-brand-light mt-1">100% Kepatuhan</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- Trusted By Section -->
+  <section class="py-12 border-y border-brand-border/30 bg-brand-darkblue/40 relative z-10">
+    <Container>
+      <div class="flex flex-col items-center gap-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-slate text-center">
+          Dipercaya oleh Pemimpin Industri Nasional & Global
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-30 grayscale hover:opacity-50 transition-opacity duration-300">
+          <span class="text-sm font-extrabold tracking-widest text-brand-light">BANK INDONESIA PARTNER</span>
+          <span class="text-sm font-extrabold tracking-widest text-brand-light">PMA CAPITAL</span>
+          <span class="text-sm font-extrabold tracking-widest text-brand-light">NUSA LOGISTICS</span>
+          <span class="text-sm font-extrabold tracking-widest text-brand-light">JAYAKARTA RE</span>
+          <span class="text-sm font-extrabold tracking-widest text-brand-light">TECH INDO</span>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Core Values Section -->
+  <section class="py-20 md:py-32 relative overflow-hidden">
+    <Container>
+      <SectionTitle 
+        title="Komitmen Nilai Profesionalisme Kami" 
+        subtitle="Nilai Utama Kami" 
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Value 1 -->
+        <Card className="flex flex-col gap-4 text-center items-center">
+          <div class="w-12 h-12 rounded-full bg-brand-violet/10 flex items-center justify-center text-brand-violet mb-2">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-brand-light">Integritas Tanpa Kompromi</h3>
+          <p class="text-sm text-brand-slate leading-relaxed">
+            Menegakkan standar etika profesi advokat tertinggi dan kerahasiaan klien secara absolut sesuai koridor hukum yang berlaku di Indonesia.
+          </p>
+        </Card>
+
+        <!-- Value 2 -->
+        <Card className="flex flex-col gap-4 text-center items-center">
+          <div class="w-12 h-12 rounded-full bg-brand-violet/10 flex items-center justify-center text-brand-violet mb-2">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-brand-light">Keahlian Strategis</h3>
+          <p class="text-sm text-brand-slate leading-relaxed">
+            Merumuskan solusi hukum presisi tinggi dengan pemahaman mendalam tentang lanskap regulasi komersial dan bisnis di Asia Tenggara.
+          </p>
+        </Card>
+
+        <!-- Value 3 -->
+        <Card className="flex flex-col gap-4 text-center items-center">
+          <div class="w-12 h-12 rounded-full bg-brand-violet/10 flex items-center justify-center text-brand-violet mb-2">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-brand-light">Dedikasi Penuh</h3>
+          <p class="text-sm text-brand-slate leading-relaxed">
+            Mengawal setiap sengketa dan transaksi komersial klien secara proaktif untuk meminimalkan risiko hukum dan mengoptimalkan hasil.
+          </p>
+        </Card>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- Practice Areas Preview Section -->
+  <section class="py-20 md:py-32 bg-brand-darkblue/20 relative">
+    <Container>
+      <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-12">
+        <div class="mb-6 md:mb-0">
+          <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-brand-violet mb-2 block">
+            Keahlian Hukum Spesifik
+          </span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-light">
+            Fokus Bidang Praktik Utama
+          </h2>
+        </div>
+        <Button href="/practice-areas" variant="outline" size="md">
+          Lihat Semua Bidang Praktik
+        </Button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {previewPractices.map((p) => (
+          <PracticeCard {...p} />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="py-20 md:py-32 relative overflow-hidden">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        
+        <!-- Left: Image/Illustration representation -->
+        <div class="relative flex justify-center items-center">
+          <div class="absolute w-80 h-80 bg-brand-violet/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+          
+          <div class="w-full aspect-[4/3] rounded-3xl bg-gradient-to-br from-brand-violet/20 via-brand-darkblue to-brand-accent-glow/5 border border-brand-border/40 p-8 flex flex-col justify-between relative shadow-premium-card backdrop-blur-md">
+            <div>
+              <Badge variant="accent" class="mb-4">Reputasi Hukum</Badge>
+              <h3 class="text-2xl font-bold text-brand-light mb-2">Mengapa Mitra Korporasi Memilih Kami</h3>
+              <p class="text-sm text-brand-slate leading-relaxed">
+                Kami melampaui batasan pengacara konvensional dengan menjadi penasihat strategis yang memahami kebutuhan pertumbuhan bisnis Anda.
+              </p>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mt-8 border-t border-brand-border/30 pt-6">
+              <div>
+                <p class="text-sm text-brand-slate font-medium">BANI Arbitrase</p>
+                <p class="text-xs text-brand-slate">Lisensi Beracara Resmi</p>
+              </div>
+              <div>
+                <p class="text-sm text-brand-slate font-medium">PERADI Advokat</p>
+                <p class="text-xs text-brand-slate">Kepatuhan Kode Etik Keras</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="flex flex-col gap-6">
+          <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-brand-violet">
+            Kelebihan Kompetitif
+          </span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-light">
+            Mengapa Klien Menaruh Kepercayaan pada Kami?
+          </h2>
+          
+          <div class="flex flex-col gap-6 mt-4">
+            
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-brand-violet/10 flex-shrink-0 flex items-center justify-center text-brand-violet border border-brand-violet/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-brand-light mb-1">Pendekatan Hukum Solutif</h4>
+                <p class="text-xs md:text-sm text-brand-slate leading-relaxed">
+                  Kami mengedepankan opsi penyelesaian sengketa komersial yang efisien, mempercepat penyelesaian dan menghemat pengeluaran perkara.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-brand-violet/10 flex-shrink-0 flex items-center justify-center text-brand-violet border border-brand-violet/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-brand-light mb-1">Aksesibilitas Advokat Langsung</h4>
+                <p class="text-xs md:text-sm text-brand-slate leading-relaxed">
+                  Klien berkomunikasi langsung dengan Partner penanggung jawab kasus, bukan dialihkan sepenuhnya ke asisten hukum muda.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-10 h-10 rounded-xl bg-brand-violet/10 flex-shrink-0 flex items-center justify-center text-brand-violet border border-brand-violet/20">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-brand-light mb-1">Biaya Terukur & Transparan</h4>
+                <p class="text-xs md:text-sm text-brand-slate leading-relaxed">
+                  Penawaran jasa hukum yang rinci tanpa ada biaya tersembunyi (no hidden charges) yang tidak disetujui di awal.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- Attorney Highlights Section -->
+  <section class="py-20 md:py-32 bg-brand-darkblue/10 relative">
+    <Container>
+      <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-12">
+        <div class="mb-6 md:mb-0">
+          <span class="text-xs md:text-sm font-semibold uppercase tracking-widest text-brand-violet mb-2 block">
+            Profesional & Berlisensi
+          </span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-light">
+            Pengacara Utama Kami
+          </h2>
+        </div>
+        <Button href="/team" variant="outline" size="md">
+          Lihat Seluruh Tim Advokat
+        </Button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {previewTeam.map((attorney) => (
+          <AttorneyCard {...attorney} />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Case Process Timeline Section -->
+  <section class="py-20 md:py-32 relative">
+    <Container>
+      <SectionTitle 
+        title="Alur Kerja Penanganan Kasus Hukum" 
+        subtitle="Prosedur Perkara" 
+      />
+      <Timeline />
+    </Container>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-20 md:py-32 bg-brand-darkblue/20 relative overflow-hidden">
+    <!-- Glow -->
+    <div class="absolute top-1/2 left-1/2 w-96 h-96 rounded-full bg-brand-violet/5 blur-[120px] transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+    <Container>
+      <SectionTitle 
+        title="Apa yang Mitra Bisnis Katakan Tentang Kami" 
+        subtitle="Reputasi Teruji" 
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        
+        <!-- Testimonial 1 -->
+        <Card className="flex flex-col gap-6 relative" hoverEffect={false}>
+          <span class="text-5xl text-brand-violet/20 font-serif absolute top-4 left-4">“</span>
+          <p class="text-sm md:text-base text-brand-slate leading-relaxed relative z-10 italic mt-4">
+            Arkananta & Partners mendampingi perusahaan kami selama proses restrukturisasi korporasi yang rumit. Penanganan hukum yang taktis, kepatuhan audit regulasi yang ketat, dan respon yang sangat cepat dari Partner memberi kami ketenangan luar biasa.
+          </p>
+          <div class="border-t border-brand-border/40 pt-4 flex justify-between items-center mt-auto">
+            <div>
+              <p class="text-sm font-bold text-brand-light">Direktur Legal Utama</p>
+              <p class="text-xs text-brand-slate">Perusahaan Manufaktur Nasional (PMA)</p>
+            </div>
+            <Badge variant="accent">Korporasi</Badge>
+          </div>
+        </Card>
+
+        <!-- Testimonial 2 -->
+        <Card className="flex flex-col gap-6 relative" hoverEffect={false}>
+          <span class="text-5xl text-brand-violet/20 font-serif absolute top-4 left-4">“</span>
+          <p class="text-sm md:text-base text-brand-slate leading-relaxed relative z-10 italic mt-4">
+            Dalam sengketa merek dagang kami melawan pihak asing di Pengadilan Niaga, tim Litigasi Arkananta & Partners merumuskan strategi hukum pembuktian yang brilian. Hak cipta intelektual kami berhasil dilindungi sepenuhnya. Sangat direkomendasikan.
+          </p>
+          <div class="border-t border-brand-border/40 pt-4 flex justify-between items-center mt-auto">
+            <div>
+              <p class="text-sm font-bold text-brand-light">Pendiri & CEO</p>
+              <p class="text-xs text-brand-slate">Firma Teknologi Seri-B Indonesia</p>
+            </div>
+            <Badge variant="accent">HAKI & Litigasi</Badge>
+          </div>
+        </Card>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 md:py-32 relative">
+    <Container>
+      <SectionTitle 
+        title="Pertanyaan yang Sering Diajukan" 
+        subtitle="FAQ" 
+      />
+      <FAQ />
+    </Container>
+  </section>
+
+  <!-- Call To Action Section -->
+  <section class="py-20 md:py-28 relative z-10 bg-brand-indigo overflow-hidden">
+    <!-- Floating decorative elements -->
+    <div class="absolute -top-32 -left-32 w-64 h-64 rounded-full bg-brand-violet/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-64 h-64 rounded-full bg-brand-accent-glow/5 blur-3xl pointer-events-none"></div>
+
+    <Container>
+      <div class="max-w-4xl mx-auto p-8 md:p-16 rounded-3xl bg-gradient-to-br from-brand-violet/25 via-brand-darkblue to-brand-accent-glow/5 border border-brand-border/40 text-center flex flex-col items-center gap-6 relative shadow-premium-glow">
+        <Badge variant="accent">Konsultasi Hukum</Badge>
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-brand-light max-w-2xl leading-tight">
+          Butuh Solusi Hukum Terukur untuk Bisnis Anda?
+        </h2>
+        <p class="text-sm md:text-base text-brand-slate leading-relaxed max-w-xl">
+          Hubungi analis hukum kami hari ini. Kami siap meninjau berkas sengketa atau rencana transaksi bisnis Anda secara rahasia dan profesional.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mt-4 justify-center">
+          <Button href="/contact" variant="primary" size="lg" class="w-full sm:w-auto">
+            Jadwalkan Pertemuan
+          </Button>
+          <Button 
+            href="https://wa.me/62215558899" 
+            variant="glow" 
+            size="lg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full sm:w-auto"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.004 2C6.51 2 2.014 6.5 2.014 12c0 2.14.675 4.15 1.87 5.8l-1.2 4.4 4.51-1.18c1.59.87 3.4 1.34 5.3 1.34 5.49 0 9.99-4.5 9.99-10S17.498 2 12.004 2zm5.83 14.28c-.24.67-1.39 1.25-1.95 1.32-.53.07-1.22.12-3.64-.88-2.92-1.2-4.78-4.2-4.93-4.4-.15-.2-1.18-1.57-1.18-3s.73-2.15 1-2.45c.24-.24.52-.3.69-.3h.52c.18 0 .42.02.6.45.2.48.67 1.63.73 1.76.06.13.1.28.02.44-.08.17-.18.27-.3.4l-.45.45c-.14.15-.3.32-.12.63.18.3.78 1.28 1.48 1.9.9.8 1.65 1.05 1.97 1.2.3.15.5.12.68-.08.18-.2.8-1 1.02-1.33.22-.33.45-.28.75-.17.3.1 1.92.9 2.25 1.07.33.16.55.24.63.38.08.14.08.8-.16 1.47z"/>
+            </svg>
+            Hubungi via WhatsApp
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</MainLayout>

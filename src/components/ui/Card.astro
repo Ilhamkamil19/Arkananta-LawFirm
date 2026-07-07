@@ -1,0 +1,20 @@
+---
+interface Props {
+  className?: string;
+  hoverEffect?: boolean;
+  glow?: boolean;
+}
+
+const { className = '', hoverEffect = true, glow = false } = Astro.props;
+---
+
+<div 
+  class:list={[
+    'bg-brand-card backdrop-blur-md rounded-2xl border border-brand-border p-6 md:p-8 transition-all duration-500 shadow-premium-card',
+    hoverEffect && 'hover:-translate-y-2 hover:border-brand-violet/40 hover:shadow-premium-glow',
+    glow && 'shadow-premium-glow border-brand-violet/30',
+    className
+  ]}
+>
+  <slot />
+</div>

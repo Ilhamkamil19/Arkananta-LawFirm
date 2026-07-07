@@ -1,0 +1,21 @@
+---
+interface Props {
+  className?: string;
+}
+
+const { className = '' } = Astro.props;
+---
+
+<div class={`absolute inset-0 overflow-hidden pointer-events-none z-0 ${className}`}>
+  <!-- Blob Glow 1 (Violet) -->
+  <div class="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-brand-violet/10 blur-[120px] animate-glow-pulse"></div>
+  
+  <!-- Blob Glow 2 (Blue Accent) -->
+  <div class="absolute top-[40%] -right-[15%] w-[45%] h-[45%] rounded-full bg-brand-accent-glow/5 blur-[120px] animate-glow-pulse animation-delay-300"></div>
+
+  <!-- Blob Glow 3 (Indigo) -->
+  <div class="absolute -bottom-[10%] left-[20%] w-[50%] h-[50%] rounded-full bg-brand-violet/5 blur-[120px] animate-glow-pulse animation-delay-500"></div>
+
+  <!-- Noise Texture for Premium Feel -->
+  <div class="absolute inset-0 noise-bg"></div>
+</div>
